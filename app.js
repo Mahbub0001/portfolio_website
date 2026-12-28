@@ -343,7 +343,7 @@
             tags: ['Python', 'FastAPI', 'MCP', 'PDF.js', 'XeTeX', 'SyncTeX'],
             github: 'https://github.com/Mahbub0001/antigravity-latex-studio',
             live: 'https://github.com/Mahbub0001/antigravity-latex-studio#one-paste-setup-for-antigravity',
-            liveLabel: 'Install Guide',
+            liveLabel: 'Guide',
             image: 'https://raw.githubusercontent.com/Mahbub0001/antigravity-latex-studio/main/assets/preview.png',
             imageAlt: 'LaTeX Studio for Google Antigravity split-screen editor and vector PDF preview',
             schematic: 'latex'
@@ -481,7 +481,7 @@
             tags: ['JavaScript', 'FastAPI', 'LangChain', 'RAG', 'Gemini Live'],
             github: 'https://github.com/Mahbub0001/page-explainer-bangla',
             live: 'https://github.com/Mahbub0001/page-explainer-bangla#quick-start',
-            liveLabel: 'Setup Guide',
+            liveLabel: 'Guide',
             image: 'https://raw.githubusercontent.com/Mahbub0001/page-explainer-bangla/main/assets/demo.png',
             imageAlt: 'Bangla Page Explainer Chrome extension explaining a technical article in Bengali',
             schematic: 'explainer'
@@ -841,6 +841,9 @@
             ? `<img src="${esc(p.image)}" alt="${esc(p.imageAlt || p.title)}" data-fallback="${esc(p.schematic)}">`
             : makeSchematic(p.schematic);
 
+        const starCount = Number(p.stars);
+        const starLabel = starCount === 1 ? 'star' : 'stars';
+
         const body = $('pm-body');
         body.innerHTML = `
             <div class="pm-hero-media">${media}</div>
@@ -848,7 +851,7 @@
                 <span>${esc(p.categoryLabel)}</span>
                 <span>&middot;</span>
                 <span>${esc(p.year)}</span>
-                ${p.stars > 0 ? `<span>&middot; <i class="fas fa-star" style="color:#fbbf24" aria-hidden="true"></i> ${Number(p.stars)} stars</span>` : ''}
+                ${starCount > 0 ? `<span>&middot; <i class="fas fa-star" style="color:#fbbf24" aria-hidden="true"></i> ${starCount} ${starLabel}</span>` : ''}
             </div>
             <h3 class="pm-title" id="pm-title">${esc(p.title)}</h3>
             <p class="pm-sub">${esc(p.subtitle)}</p>
